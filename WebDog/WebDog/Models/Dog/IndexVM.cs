@@ -18,6 +18,10 @@ namespace WebDog.Models.Dog
 
         public string BreedName { get; set; } = null!;
 
+        [Display(Name ="Color")]
+
+        public  string Color { get; set; }
+
         [Display(Name = "Dog Picture")]
 
         public string Picture {  get; set; } = null!;

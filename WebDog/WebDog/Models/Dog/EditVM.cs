@@ -20,6 +20,9 @@ namespace WebDog.Models.Dog
         [Display(Name ="Breed")]
         public int BreedId { get; set; }
 
+        [Display(Name ="Color")]
+        public string Color {  get; set; }
+
         public virtual List<BreedPairViewModel> Breeds { get; set; } = new List<BreedPairViewModel>();
 
         [Display(Name = "Dog Picture")]

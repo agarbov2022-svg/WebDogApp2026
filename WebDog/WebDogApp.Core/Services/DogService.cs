@@ -20,13 +20,15 @@ namespace WebDogApp.Core.Services
             _context = context;
         }
 
-        public bool Create(string name,int age,int breedId,string picture)
+        public bool Create(string name,int age,int breedId,string color, string picture)
         {
             Dog item = new Dog
             {
+
                 Name = name,
                 Age = age,
                 Breed = _context.Breeds.Find(breedId),
+                Color = color,
                 Picture = picture
             };
             _context.Dogs.Add(item);
@@ -86,7 +88,7 @@ namespace WebDogApp.Core.Services
             _context.Remove(dog);
             return _context.SaveChanges() != 0; ;
         }
-        public bool UpdateDog(int dogId,string name,int age,int breedId,string picture)
+        public bool UpdateDog(int dogId,string name,int age,int breedId,string color, string picture)
         {
             var dog = GetDogById(dogId);
             if (dog == default(Dog))
@@ -96,6 +98,7 @@ namespace WebDogApp.Core.Services
             dog.Name=name;
             dog.Age=age;
             dog.Breed = _context.Breeds.Find(breedId);
+            dog.Color=color;
             dog.Picture=picture;
             _context.Update(dog);
             return _context.SaveChanges() != 0;

@@ -10,9 +10,9 @@ namespace WebDogApp.Core.Contracts
 {
     public interface IDogServices
     {
-        bool Create(string name, int age, int breedId, string picture);
+        bool Create(string name, int age, int breedId,string color, string picture);
 
-        bool UpdateDog(int dogId,string name,int age,int breedId,string picture);
+        bool UpdateDog(int dogId,string name,int age,int breedId,string color,string picture);
 
         List<Dog> GetDogs();
 

@@ -21,6 +21,8 @@ namespace WebDogApp.Infrastructure.Data.Domain
         [Required]
         public int BreedId {  get; set; }
 
+        public string Color { get; set; }
+
         public virtual Breed Breed { get; set; } = null!;
         public string Picture { get; set; } = null!;
     }

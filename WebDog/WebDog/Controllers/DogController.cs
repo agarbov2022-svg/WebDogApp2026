@@ -20,40 +20,42 @@ namespace WebDog.Controllers
             _breedService = breedService;
         }
 
-        public ActionResult Index(string searchStringBreed,string searchStringName, string searchStringAge)
+        public ActionResult Index(string searchStringBreed, string searchStringName, string searchStringAge)
         {
-           List<IndexVM> dogs = _dogService.GetDogs(searchStringBreed, searchStringName,searchStringAge)
+            List<IndexVM> dogs = _dogService.GetDogs(searchStringBreed, searchStringName, searchStringAge)
                 .Select(item => new IndexVM
                 {
                     Id = item.Id,
                     Name = item.Name,
                     Age = item.Age,
                     BreedName = item.Breed.Name,
-                    Picture = item.Picture,
+                    Color = item.Color,
+                    Picture = item.Picture
                 }).ToList();
-            return this.View(dogs);
 
-            
-                
-                
+            return View(dogs);
         }
 
         // GET: DogController/Details/5
         public ActionResult Details(int id)
         {
             Dog item = _dogService.GetDogById(id);
-            if(item == null)
+
+            if (item == null)
             {
                 return NotFound();
             }
+
             DetailsVM dog = new DetailsVM()
             {
                 Id = item.Id,
                 Name = item.Name,
                 Age = item.Age,
                 BreedName = item.Breed.Name,
-                Picture = item.Picture,
+                Color = item.Color,
+                Picture = item.Picture
             };
+
             return View(dog);
         }
 
@@ -77,37 +79,56 @@ namespace WebDog.Controllers
         {
             if (ModelState.IsValid)
             {
-                var createdId = _dogService.Create(dog.Name,dog.Age,dog.BreedId,dog.Picture);
-                if (createdId)
+                var created = _dogService.Create(
+                    dog.Name,
+                    dog.Age,
+                    dog.BreedId,
+                    dog.Color,
+                    dog.Picture);
+
+                if (created)
                 {
-                    return RedirectToAction(nameof(Index)); 
+                    return RedirectToAction(nameof(Index));
                 }
             }
-            return View();
+
+            dog.Breeds = _breedService.GetBreeds()
+                .Select(c => new BreedPairViewModel()
+                {
+                    Id = c.Id,
+                    Name = c.Name
+                }).ToList();
+
+            return View(dog);
         }
 
         // GET: DogController/Edit/5
         public ActionResult Edit(int id)
         {
             Dog item = _dogService.GetDogById(id);
-            if(item == null)
+
+            if (item == null)
             {
                 return NotFound();
             }
+
             EditVM dog = new EditVM()
             {
                 Id = item.Id,
                 Name = item.Name,
                 Age = item.Age,
                 BreedId = item.BreedId,
-                Picture = item.Picture,
+                Color = item.Color,
+                Picture = item.Picture
             };
+
             dog.Breeds = _breedService.GetBreeds()
                 .Select(c => new BreedPairViewModel()
                 {
                     Id = c.Id,
-                    Name = c.Name,
+                    Name = c.Name
                 }).ToList();
+
             return View(dog);
         }
 
@@ -119,7 +140,7 @@ namespace WebDog.Controllers
             if (ModelState.IsValid)
             {
                 var updated = _dogService.UpdateDog(id,bindingModel.Name,bindingModel.Age,
-                    bindingModel.BreedId,bindingModel.Picture);
+                    bindingModel.BreedId,bindingModel.Color,bindingModel.Picture);
                 if (updated)
                 {
                     return this.RedirectToAction("Index");
